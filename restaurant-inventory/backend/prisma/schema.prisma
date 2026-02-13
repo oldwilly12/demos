@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  role      Role     @default(STAFF)
+  areas     Area[]   // <- relación many-to-many
+  createdAt DateTime @default(now())
+}
+
+model Area {
+  id    String @id @default(uuid())
+  name  String @unique
+  users User[] // <- relación many-to-many
+}
+
+enum Role {
+  ADMIN
+  AREA_MANAGER
+  STAFF
+}
